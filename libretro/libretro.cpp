@@ -1234,6 +1234,8 @@ void retro_init(void)
       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R, "R" },
       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_SELECT, "Select" },
       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_START, "Start" },
+      { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L3, "L3" },
+      { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3, "R3" },
       { 0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X, "Right Analog X" },
       { 0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y, "Right Analog Y" },
       { 0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_X, "Left Analog X" },
@@ -1722,6 +1724,9 @@ static void retro_input(void) {
       { RETRO_DEVICE_ID_JOYPAD_R,      CTRL_RTRIGGER },
       { RETRO_DEVICE_ID_JOYPAD_START,  CTRL_START },
       { RETRO_DEVICE_ID_JOYPAD_SELECT, CTRL_SELECT },
+      // 游典: L3 / R3 to the bits PPSSPP keeps for them (sceCtrl.h), so cheats that read them work
+      { RETRO_DEVICE_ID_JOYPAD_L3,     CTRL_L3 },
+      { RETRO_DEVICE_ID_JOYPAD_R3,     CTRL_R3 },
    };
    // clang-format on
 
@@ -1731,7 +1736,7 @@ static void retro_input(void) {
       ret = input_state_cb(0, RETRO_DEVICE_JOYPAD,
          0, RETRO_DEVICE_ID_JOYPAD_MASK);
    } else {
-      for (i = RETRO_DEVICE_ID_JOYPAD_B; i <= RETRO_DEVICE_ID_JOYPAD_R; i++)
+      for (i = RETRO_DEVICE_ID_JOYPAD_B; i <= RETRO_DEVICE_ID_JOYPAD_R3; i++)
          if (input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, i))
             ret |= (1 << i);
    }
