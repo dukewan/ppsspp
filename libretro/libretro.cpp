@@ -1234,6 +1234,8 @@ void retro_init(void)
       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R, "R" },
       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_SELECT, "Select" },
       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_START, "Start" },
+      { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L2, "L2" },
+      { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R2, "R2" },
       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L3, "L3" },
       { 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3, "R3" },
       { 0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X, "Right Analog X" },
@@ -1727,6 +1729,10 @@ static void retro_input(void) {
       // 游典: L3 / R3 to the bits PPSSPP keeps for them (sceCtrl.h), so cheats that read them work
       { RETRO_DEVICE_ID_JOYPAD_L3,     CTRL_L3 },
       { RETRO_DEVICE_ID_JOYPAD_R3,     CTRL_R3 },
+      // 游典: L2 / R2 the same way (CTRL_L2 0x0400 / CTRL_R2 0x0800; PPSSPP's own app has them as
+      // its dev-kit keys) — a cheat held on L2 did nothing (QQ群 秋寻 12-03)
+      { RETRO_DEVICE_ID_JOYPAD_L2,     CTRL_L2 },
+      { RETRO_DEVICE_ID_JOYPAD_R2,     CTRL_R2 },
    };
    // clang-format on
 
